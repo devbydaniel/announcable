@@ -165,6 +165,7 @@ func main() {
 		r.Get("/", rnListHandler.ServeReleaseNotesListPage)
 		r.Post("/", rnCreateHandler.HandleReleaseNoteCreate)
 		r.Get("/new", rnCreateHandler.ServeReleaseNoteCreatePage)
+		r.Get("/media-embed", rnCreateHandler.HandleMediaEmbedPreview)
 		r.Get("/{id}", rnDetailHandler.ServeReleaseNoteDetailPage)
 		r.Patch("/{id}", rnDetailHandler.HandleReleaseNoteUpdate)
 		r.Delete("/{id}", rnDetailHandler.HandleReleaseNoteDelete)

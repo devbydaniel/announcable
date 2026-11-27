@@ -14,6 +14,29 @@ document.addEventListener("alpine:init", () => {
       ctaLabelOverrideIsChecked,
       ctaUrlOverrideIsChecked,
       mediaType,
+      mediaLink: "",
+      embedUrl: "",
+      // resolve the embed URL server-side so the preview matches the widget and release page
+      latestLink: "",
+      updateEmbed: async function (link) {
+        const requested = link.trim();
+        this.latestLink = requested;
+        let embedUrl = "";
+        if (requested) {
+          try {
+            const res = await fetch(
+              "/release-notes/media-embed?url=" + encodeURIComponent(requested),
+            );
+            if (res.ok) embedUrl = (await res.text()).trim();
+          } catch {
+            // leave embedUrl empty
+          }
+        }
+        // ignore stale responses if the link changed in the meantime
+        if (requested !== this.latestLink) return;
+        this.mediaLink = requested;
+        this.embedUrl = embedUrl;
+      },
       onSubmitError: function (event) {
         toastError(event.detail.xhr.response);
       },

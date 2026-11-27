@@ -130,7 +130,7 @@
                 value="embed"
                 x-model="mediaType"
               />
-              <label class="checkbox__label" for="media_type_embed">Embed (YouTube/Loom)</label>
+              <label class="checkbox__label" for="media_type_embed">Embed (YouTube/Vimeo/Loom)</label>
             </div>
           </div>
         </div>
@@ -180,28 +180,24 @@
           type="url"
           id="media_link"
           name="media_link"
-          x-ref="mediaLink"
-          placeholder="https://www.youtube.com/watch?v=... or https://www.loom.com/share/..."
+          placeholder="https://www.youtube.com/watch?v=..., https://vimeo.com/... or https://www.loom.com/share/..."
           value="{{ .Rn.MediaLink }}"
+          x-init="updateEmbed($el.value)"
+          @input.debounce.300ms="updateEmbed($el.value)"
         />
+        <p class="form__subtext" x-show="mediaLink && !embedUrl">
+          Unsupported link. Use a YouTube, Vimeo or Loom URL.
+        </p>
         <div
-          x-ref="mediaPreview"
           class="form__media-preview form__media-preview--mt"
-          x-show="$refs.mediaLink.value"
+          x-show="embedUrl"
           x-transition
         >
-          <template x-if="$refs.mediaLink.value.includes('youtube.com')">
+          <template x-if="embedUrl">
             <iframe
-              :src="'https://www.youtube.com/embed/' + $refs.mediaLink.value.split('v=')[1]?.split('&')[0]"
+              :src="embedUrl"
               style="width: 100%; aspect-ratio: 16/9; border: none; border-radius: 4px;"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
-          </template>
-          <template x-if="$refs.mediaLink.value.includes('loom.com')">
-            <iframe
-              :src="$refs.mediaLink.value.replace('share', 'embed')"
-              style="width: 100%; aspect-ratio: 16/9; border: none; border-radius: 4px;"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               allowfullscreen
             ></iframe>
           </template>

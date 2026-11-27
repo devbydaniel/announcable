@@ -7,7 +7,7 @@ The `release-notes` package is the central domain module. Release notes are scop
 **Key entity: `ReleaseNote`**
 - Organisation-scoped (`OrganisationID`)
 - Content fields: `Title`, `DescriptionShort`, `DescriptionLong`, `ReleaseDate`
-- Media: `ImagePath` (object storage), `ImageUrl` (signed URL, transient), `MediaLink`
+- Media: `ImagePath` (object storage), `ImageUrl` (signed URL, transient), `MediaLink` (raw YouTube/Vimeo/Loom share URL; converted to an embed URL at serve time via `util.TransformMediaLink`)
 - CTA: `CtaLabelOverride`, `CtaUrlOverride`, `HideCta`
 - Publishing: `IsPublished` flag
 - Visibility: `HideOnWidget`, `HideOnReleasePage`
