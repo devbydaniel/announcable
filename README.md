@@ -6,7 +6,7 @@ A self-hosted release notes and changelog platform. Create beautiful release not
 
 ### Release Notes Management
 
-- Create and edit release notes with title, description, release date, and media (images or YouTube/Vimeo/Loom embeds)
+- Create and edit release notes with title, description, release date, and media (images or YouTube/Vimeo/Loom/Supercut embeds)
 - Publish/unpublish release notes to control visibility
 - Track engagement metrics: views, likes, and CTA clicks
 - Configure per-release-note options:

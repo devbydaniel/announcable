@@ -35,6 +35,13 @@ func TestTransformMediaLink(t *testing.T) {
 		{"vimeo player hash", "https://player.vimeo.com/video/76979871?h=a1b2c3d4e5&badge=0", "https://player.vimeo.com/video/76979871?h=a1b2c3d4e5"},
 		{"vimeo www", "https://www.vimeo.com/76979871", "https://player.vimeo.com/video/76979871"},
 		{"vimeo without id", "https://vimeo.com/channels/staffpicks", ""},
+
+		// Supercut
+		{"supercut share", "https://supercut.ai/share/ayunis/EhHcezqIWzD4q5JDLv5NJt?embed=full", "https://supercut.ai/embed/ayunis/EhHcezqIWzD4q5JDLv5NJt?embed=full"},
+		{"supercut share no param", "https://supercut.ai/share/ayunis/EhHcezqIWzD4q5JDLv5NJt", "https://supercut.ai/embed/ayunis/EhHcezqIWzD4q5JDLv5NJt?embed=full"},
+		{"supercut embed", "https://supercut.ai/embed/ayunis/i6h6xYlqOKqyhhQTUgv6NW?embed=full", "https://supercut.ai/embed/ayunis/i6h6xYlqOKqyhhQTUgv6NW?embed=full"},
+		{"supercut www", "https://www.supercut.ai/share/ayunis/EhHcezqIWzD4q5JDLv5NJt", "https://supercut.ai/embed/ayunis/EhHcezqIWzD4q5JDLv5NJt?embed=full"},
+		{"supercut without id", "https://supercut.ai/share/ayunis", ""},
 	}
 
 	for _, tt := range tests {

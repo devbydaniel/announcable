@@ -130,7 +130,7 @@
                 value="embed"
                 x-model="mediaType"
               />
-              <label class="checkbox__label" for="media_type_embed">Embed (YouTube/Vimeo/Loom)</label>
+              <label class="checkbox__label" for="media_type_embed">Embed (YouTube/Vimeo/Loom/Supercut)</label>
             </div>
           </div>
         </div>
@@ -180,13 +180,13 @@
           type="url"
           id="media_link"
           name="media_link"
-          placeholder="https://www.youtube.com/watch?v=..., https://vimeo.com/... or https://www.loom.com/share/..."
+          placeholder="https://www.youtube.com/watch?v=..., https://vimeo.com/..., https://www.loom.com/share/... or https://supercut.ai/share/..."
           value="{{ .Rn.MediaLink }}"
           x-init="updateEmbed($el.value)"
           @input.debounce.300ms="updateEmbed($el.value)"
         />
         <p class="form__subtext" x-show="mediaLink && !embedUrl">
-          Unsupported link. Use a YouTube, Vimeo or Loom URL.
+          Unsupported link. Use a YouTube, Vimeo, Loom or Supercut URL.
         </p>
         <div
           class="form__media-preview form__media-preview--mt"

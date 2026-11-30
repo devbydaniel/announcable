@@ -10,10 +10,11 @@ var (
 	digitsRe     = regexp.MustCompile(`^[0-9]+$`)
 	vimeoHashRe  = regexp.MustCompile(`^[0-9a-zA-Z]+$`)
 	youtubeIDRe  = regexp.MustCompile(`^[0-9A-Za-z_-]+$`)
+	supercutIDRe = regexp.MustCompile(`^[0-9A-Za-z_-]+$`)
 	youtubeHosts = map[string]bool{"youtube.com": true, "m.youtube.com": true, "youtube-nocookie.com": true}
 )
 
-// TransformMediaLink converts a YouTube, Loom or Vimeo share URL into its corresponding embed URL.
+// TransformMediaLink converts a YouTube, Loom, Vimeo or Supercut share URL into its corresponding embed URL.
 // Returns an empty string if the link is not a supported provider.
 func TransformMediaLink(mediaLink string) string {
 	mediaLink = strings.TrimSpace(mediaLink)
@@ -43,6 +44,8 @@ func TransformMediaLink(mediaLink string) string {
 		return strings.Replace(mediaLink, "share", "embed", 1)
 	case host == "vimeo.com" || host == "player.vimeo.com":
 		return vimeoEmbed(u, segments)
+	case host == "supercut.ai":
+		return supercutEmbed(u, segments)
 	}
 
 	return ""
@@ -111,4 +114,21 @@ func vimeoEmbed(u *url.URL, segments []string) string {
 		embed += "?h=" + hash
 	}
 	return embed
+}
+
+// supercutEmbed supports supercut.ai/share/WORKSPACE/ID and supercut.ai/embed/WORKSPACE/ID.
+// The embed query parameter is kept if present and defaults to "full".
+func supercutEmbed(u *url.URL, segments []string) string {
+	if len(segments) != 3 || (segments[0] != "share" && segments[0] != "embed") {
+		return ""
+	}
+	workspace, id := segments[1], segments[2]
+	if !supercutIDRe.MatchString(workspace) || !supercutIDRe.MatchString(id) {
+		return ""
+	}
+	mode := u.Query().Get("embed")
+	if !supercutIDRe.MatchString(mode) {
+		mode = "full"
+	}
+	return "https://supercut.ai/embed/" + workspace + "/" + id + "?embed=" + mode
 }
